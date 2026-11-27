@@ -115,6 +115,20 @@ function useViewport() {
   return v;
 }
 
+const PUFFS = [[0, 0, 95, 38], [-78, 12, 64, 28], [80, 10, 72, 30], [28, -20, 58, 30], [-30, -14, 52, 26]];
+function Cloud({ x, y, s = 1, dur, delay, op = 0.95 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <g style={{ animation: `drift ${dur}s ease-in-out ${delay}s infinite alternate` }}>
+        <ellipse cx="4" cy="24" rx="120" ry="20" fill="url(#bk-cloudShade)" />
+        {PUFFS.map(([cx, cy, rx, ry], i) => (
+          <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} fill="url(#bk-cloud)" opacity={op} />
+        ))}
+      </g>
+    </g>
+  );
+}
+
 const sway = (o) => ({
   transformOrigin: `${o.bx}px ${o.by ?? o.y}px`,
   "--a": `${o.a}deg`,
@@ -161,6 +175,7 @@ export default function Backdrop() {
           <filter id="bk-wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="3" seed="6" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" /></filter>
           <filter id="bk-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
           <filter id="bk-paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" /><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 .9 0 0 0 -.34" /></filter>
+          <linearGradient id="bk-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F3F1EA" stopOpacity="0" /><stop offset="1" stopColor="#F3F1EA" stopOpacity=".85" /></linearGradient>
           <clipPath id="bk-seaClip"><path d={SEA} /></clipPath>
           <clipPath id="bk-sandClip"><path d={sandP} /></clipPath>
         </defs>
@@ -182,16 +197,17 @@ export default function Backdrop() {
             <ellipse cx="1350" cy="40" rx="260" ry="14" fill="#F4E4D0" opacity=".6" />
           </g>
           <g filter="url(#bk-wob)">
+            <path d="M780,218 C860,192 940,152 1010,130 C1050,116 1090,100 1120,98 C1160,106 1200,130 1250,152 C1330,182 1420,202 1500,218Z" fill="#AFC096" />
+            <path d="M1120,98 C1160,106 1200,130 1250,152 C1330,182 1420,202 1500,218 L1150,218 C1150,170 1135,125 1120,98Z" fill="#8FA276" opacity=".6" />
+            <path d="M1098,108 C1108,100 1116,98 1120,98 C1130,102 1140,112 1146,120 C1136,116 1130,124 1120,118 C1110,126 1102,116 1092,122 C1094,116 1096,112 1098,108Z" fill="#F8F9FB" opacity=".92" />
+            <path d="M200,218 C290,192 380,132 450,94 C480,76 505,64 530,62 C560,74 590,98 640,132 C720,182 800,202 880,218Z" fill="#94A67B" />
+            <path d="M530,62 C560,74 590,98 640,132 C720,182 800,202 880,218 L600,218 C590,172 560,112 530,62Z" fill="#778962" opacity=".55" />
+            <path d="M505,66 C515,62 525,60 530,62 C540,68 552,80 560,90 C548,86 540,94 530,86 C520,96 510,86 500,94 C500,82 502,72 505,66Z" fill="#F8F9FB" opacity=".92" />
+          </g>
+          <rect x="150" y="150" width="1400" height="72" fill="url(#bk-haze)" />
+          <g filter="url(#bk-wob)">
             <path d="M0,224 C120,206 260,200 420,206 C600,210 800,214 1000,212 C1300,210 1500,212 1600,213 V232 H0Z" fill="#A6AD94" />
             <path d="M0,226 C400,222 800,226 1000,226 L1000,240 C600,244 200,240 0,244Z" fill="#EFE5D0" />
-            <g fill="#8E9B7A" opacity=".9"><ellipse cx="60" cy="204" rx="60" ry="16" /><ellipse cx="330" cy="206" rx="70" ry="14" /><ellipse cx="520" cy="208" rx="60" ry="9" /><ellipse cx="700" cy="210" rx="80" ry="6" /></g>
-          </g>
-          <g>
-            <path d="M262,216 L266,120 H278 L282,216Z" fill="#F7F4EE" stroke="#CFC9BC" strokeWidth=".8" />
-            <rect x="264" y="109" width="16" height="11" fill="#55606B" />
-            <path d="M262,109 L271,97 L280,109Z" fill="#4B5560" />
-            <rect x="140" y="188" width="48" height="27" fill="#E9E7E1" /><path d="M136,189 L164,174 L192,189Z" fill="#6E7680" />
-            <rect x="205" y="198" width="40" height="18" fill="#E4E2DC" /><path d="M202,199 L225,188 L248,199Z" fill="#7C838B" />
           </g>
         </g>
 
@@ -241,18 +257,25 @@ export default function Backdrop() {
       {/* ---------- motion layer ---------- */}
       <svg viewBox={vb} preserveAspectRatio="xMidYMid slice">
         <defs>
-          <radialGradient id="bk-cloud"><stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+          <radialGradient id="bk-cloud"><stop offset="0" stopColor="#fff" stopOpacity="1" /><stop offset=".55" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+          <radialGradient id="bk-cloudShade"><stop offset="0" stopColor="#B9C6D4" stopOpacity=".55" /><stop offset="1" stopColor="#B9C6D4" stopOpacity="0" /></radialGradient>
           <clipPath id="bk-seaClip2"><path d={SEA} /></clipPath>
         </defs>
 
         <g transform={`translate(0 ${sTop})`}>
-          {[[330, 80, 420, 34, 38, 0], [1130, 140, 560, 40, 60, -12], [780, 40, 300, 22, 50, -30]].map(([cx, cy, rx, ry, dur, delay], i) => (
-            <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} fill="url(#bk-cloud)" style={{ animation: `drift ${dur}s ease-in-out ${delay}s infinite alternate` }} />
-          ))}
+          <Cloud x={330} y={70} s={1.1} dur={46} delay={0} />
+          <Cloud x={650} y={96} s={0.9} dur={58} delay={-14} />
+          <Cloud x={1240} y={66} s={1.2} dur={52} delay={-22} />
+          <Cloud x={1020} y={150} s={0.7} dur={64} delay={-30} op={0.8} />
+          <Cloud x={110} y={150} s={0.6} dur={56} delay={-8} op={0.8} />
         </g>
-        {portrait && [[900, sTop * 0.35, 500, 36, 55, -8], [350, sTop * 0.65, 420, 32, 45, -20]].map(([cx, cy, rx, ry, dur, delay], i) => (
-          <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} fill="url(#bk-cloud)" style={{ animation: `drift ${dur}s ease-in-out ${delay}s infinite alternate` }} />
-        ))}
+        {portrait && (
+          <>
+            <Cloud x={900} y={sTop * 0.35} s={1.3} dur={55} delay={-8} />
+            <Cloud x={350} y={sTop * 0.65} s={1.1} dur={48} delay={-20} />
+            <Cloud x={1330} y={sTop * 0.12} s={1.0} dur={60} delay={-35} />
+          </>
+        )}
 
         <g transform={seaT}>
           <g clipPath="url(#bk-seaClip2)">
