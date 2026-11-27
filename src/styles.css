@@ -23,7 +23,7 @@ html, body { height: 100%; margin: 0; }
 body {
   font-family: "Montserrat", sans-serif;
   color: var(--gray-700);
-  background: linear-gradient(135deg, #faf7f2 0%, #f5efe6 35%, #e8d8c8 70%, #e0f2f1 100%);
+  background: #f4ecdc;
   overflow-x: hidden;
 }
 
@@ -40,45 +40,28 @@ button { font: inherit; }
   overflow: hidden;
 }
 
-/* ---------- ambient glow + waves ---------- */
-.sun-glow {
-  position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 248, 225, 0.7) 0%, rgba(212, 175, 55, 0.15) 50%, rgba(255, 255, 255, 0) 70%);
-  pointer-events: none;
-  animation: pulseGlow 8s ease-in-out infinite alternate;
+/* ---------- painted beach background (see Backdrop.jsx) ---------- */
+.beach { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.beach svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@keyframes run { to { transform: translateX(var(--p)); } }
+@keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+@keyframes crest {
+  0% { transform: translate(0, -6px) scaleY(0.6); opacity: 0; }
+  30% { opacity: 0.95; }
+  70% { opacity: 0.9; }
+  100% { transform: translate(14px, 8px) scaleY(1); opacity: 0; }
 }
-@keyframes pulseGlow {
-  0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
-  100% { transform: scale(1.15) translate(-20px, 20px); opacity: 1; }
+@keyframes bob2 { from { transform: translateY(-5px); } to { transform: translateY(8px); } }
+@keyframes dash { to { stroke-dashoffset: -246; } }
+@keyframes wash {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 0.65; }
+  100% { transform: translateY(44px); opacity: 0; }
 }
-
-.waves {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 10rem;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 140px;
-  transform: translate3d(0, 0, 0);
-}
-.wave-1 { fill: var(--sand-200); opacity: 0.4; animation: moveWave 22s linear infinite; }
-.wave-2 { fill: var(--sand-300); opacity: 0.6; animation: moveWave 14s linear reverse infinite; }
-.wave-3 { fill: var(--ocean-subtle); opacity: 0.25; animation: moveWave 9s linear infinite; }
-@keyframes moveWave {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes tw { 0%, 100% { opacity: 0; } 50% { opacity: 0.9; } }
+@keyframes sway {
+  from { transform: rotate(calc(var(--a) * -1)); }
+  to { transform: rotate(var(--a)); }
 }
 
 /* ---------- header / footer ---------- */
@@ -120,6 +103,9 @@ button { font: inherit; }
   z-index: 10;
 }
 .bottom p { margin: 0; }
+.bottom { color: #6f573f; }
+.hero { text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.8); }
+.cta, .cta-secondary { text-shadow: none; }
 
 /* ---------- hero ---------- */
 .hero {
@@ -407,7 +393,7 @@ h1 {
 .btn-save:disabled { background: var(--sand-300); cursor: not-allowed; }
 
 @media (prefers-reduced-motion: reduce) {
-  .wave, .sun-glow { animation: none; }
+  .beach svg * { animation: none !important; }
 }
 
 /* ---------- landing: secondary button ---------- */
@@ -433,7 +419,7 @@ h1 {
 
 /* ---------- gallery ---------- */
 .gallery-page { position: relative; min-height: 100svh; }
-.gallery-page .sun-glow, .gallery-page .waves { position: fixed; }
+.gallery-page .beach { position: fixed; }
 
 .g-head, .g-body { position: relative; z-index: 10; max-width: 72rem; margin: 0 auto; }
 .g-head {
