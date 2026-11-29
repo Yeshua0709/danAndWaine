@@ -673,8 +673,8 @@ h1 {
 .g-title h2, .g-title p{
   text-align: right;
 }
-.hero-card{
-  padding:0 1em;
+.hero{
+  padding:1em;
 }
 }
 
