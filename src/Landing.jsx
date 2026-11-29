@@ -99,12 +99,6 @@ export default function Landing() {
 
       <main className="hero">
         <div className="hero-card">
-        <div className="badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.14 2.52 7.69 6.09 9.17.43.14.89-.13.89-.58v-1.74c0-.33-.19-.63-.48-.77-2.31-1.07-3.8-3.41-3.8-6.08 0-3.69 3.01-6.7 6.7-6.7s6.7 3.01 6.7 6.7c0 2.67-1.49 5.01-3.8 6.08-.29.14-.48.44-.48.77v1.74c0 .45.46.72.89.58C19.48 19.69 22 16.14 22 12c0-5.52-4.48-10-10-10z" />
-          </svg>
-        </div>
-
         <h1>
           Dan <span className="amp">&amp;</span> Waine
         </h1>
