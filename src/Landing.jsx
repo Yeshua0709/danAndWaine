@@ -92,7 +92,7 @@ export default function Landing() {
       <header className="top">
         <div className="top-left">
           <i className="fa-solid fa-umbrella-beach" />
-          <span>Dan&Waine</span>
+          <span>Pico De Loro</span>
         </div>
 
       </header>
