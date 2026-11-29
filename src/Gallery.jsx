@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import Backdrop from "./Backdrop.jsx";
+import PhotoBackdrop from "./PhotoBackdrop.jsx";
+import palms from "./assets/bg-palms.jpg";
 
 const PAGE_SIZE = 12;
 // Dropbox can only make thumbnails for these (not HEIC or video).
@@ -105,7 +106,7 @@ export default function Gallery() {
 
   return (
     <div className="gallery-page">
-      <Backdrop />
+      <PhotoBackdrop src={palms} position="center 55%" veil="linear-gradient(to bottom, rgba(255,255,255,0.18), rgba(255,255,255,0.3))" />
 
       <header className="g-head">
         <a className="back" href="#">

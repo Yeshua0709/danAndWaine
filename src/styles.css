@@ -31,8 +31,9 @@ button { font: inherit; }
 
 .app {
   position: relative;
-  height: 100svh;
+  min-height: 100svh;
   width: 100%;
+  gap: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -43,6 +44,33 @@ button { font: inherit; }
 /* ---------- painted beach background (see Backdrop.jsx) ---------- */
 .beach { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .beach svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- photo background (see PhotoBackdrop.jsx) ---------- */
+.photo-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #cfe3e4; }
+.photo-bg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform-origin: 55% 55%;
+  animation: slowzoom 45s ease-in-out infinite alternate;
+}
+/* the couple (transparent cut-out) laid over the background */
+.photo-bg-overlay {
+  position: absolute;
+  top: 3.5rem;
+  left: 50%;
+  width: min(100vw, 520px);
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+@media (min-width: 900px) {
+  .photo-bg-overlay { top: auto; bottom: 0; width: auto; height: min(94svh, 1040px); }
+}
+.photo-bg-veil { position: absolute; inset: 0; }
+@keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 @keyframes run { to { transform: translateX(var(--p)); } }
 @keyframes drift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
 @keyframes crest {
@@ -67,7 +95,7 @@ button { font: inherit; }
 /* ---------- header / footer ---------- */
 .top {
   width: 100%;
-  padding: 2rem 2rem 0;
+  padding: 1.25rem 1.25rem 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -81,16 +109,25 @@ button { font: inherit; }
   font-size: 0.875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--sand-500);
+  color: #7d6249;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-.top-left i { color: var(--sand-400); }
+.top-left i { color: var(--sand-500); }
 .top-right {
   font-size: 0.75rem;
   font-weight: 300;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--sand-500);
-  opacity: 0.8;
+  color: #7d6249;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .bottom {
@@ -102,22 +139,33 @@ button { font: inherit; }
   color: var(--sand-400);
   z-index: 10;
 }
-.bottom p { margin: 0; }
+.bottom p { margin: 0; display: inline-block; padding: 0.4rem 1rem; border-radius: 999px; background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .bottom { color: #6f573f; }
-.hero { text-shadow: 0 0 18px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.8); }
 .cta, .cta-secondary { text-shadow: none; }
 
 /* ---------- hero ---------- */
-.hero {
-  z-index: 10;
+
+
+.hero-card {
+  width: min(100%, 28rem);
+  padding: 1.5rem 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0 1rem;
-  margin-top: -1.5rem;
-  max-width: 42rem;
+  border-radius: 1.75rem;
+  /* frosted glass: see-through fill, strong blur, bright rim, soft inner highlight */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2));
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 8px 32px rgba(31, 38, 60, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 }
+@media (min-width: 900px) { .hero-card { padding: 2.25rem 2rem 1.75rem; } }
+@media (max-height: 720px) { .badge { display: none; } }
 
 .badge {
   display: inline-flex;
@@ -136,7 +184,7 @@ h1 {
   margin: 0 0 0.75rem;
   font-family: "Cormorant Garamond", serif;
   font-weight: 300;
-  font-size: clamp(3rem, 12vw, 4.5rem);
+  font-size: clamp(2.5rem, 10vw, 3.75rem);
   line-height: 1.1;
   letter-spacing: 0.025em;
   color: var(--gray-800);
@@ -144,14 +192,14 @@ h1 {
 .amp { font-style: italic; font-weight: 400; color: var(--sand-400); }
 
 .subtitle {
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.75rem;
   max-width: 28rem;
   font-size: 0.875rem;
   font-weight: 300;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: var(--gray-600);
+  color: var(--gray-700);
 }
 
 .cta-wrap { position: relative; display: inline-flex; }
@@ -198,7 +246,7 @@ h1 {
   font-size: 0.75rem;
   font-weight: 300;
   letter-spacing: 0.025em;
-  color: var(--sand-500);
+  color: #6f573f;
 }
 
 /* ---------- modal ---------- */
@@ -394,6 +442,7 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   .beach svg * { animation: none !important; }
+  .photo-bg-img { animation: none !important; }
 }
 
 /* ---------- landing: secondary button ---------- */
@@ -404,10 +453,11 @@ h1 {
   gap: 0.5rem;
   padding: 0.7rem 1.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(171, 137, 107, 0.5);
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(4px);
-  color: var(--sand-500);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #6f573f;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -419,7 +469,7 @@ h1 {
 
 /* ---------- gallery ---------- */
 .gallery-page { position: relative; min-height: 100svh; }
-.gallery-page .beach { position: fixed; }
+.gallery-page .photo-bg { position: fixed; }
 
 .g-head, .g-body { position: relative; z-index: 10; max-width: 72rem; margin: 0 auto; }
 .g-head {
@@ -439,11 +489,20 @@ h1 {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--sand-500);
+  color: #7d6249;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: all 0.2s;
 }
-.back:hover { background: rgba(255, 255, 255, 0.6); color: var(--gray-800); }
-.g-title { text-align: center; }
+.back:hover { background: rgba(255, 255, 255, 0.85); color: var(--gray-800); }
+.g-title {
+  text-align: center;
+  padding: 0.5rem 1.5rem;
+  border-radius: 1.25rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 .g-title h2 {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
@@ -459,7 +518,7 @@ h1 {
   color: var(--sand-500);
 }
 
-.g-body { padding: 1.5rem 1.25rem 8rem; }
+.g-body { padding: 1.5rem 1.25rem 4rem; }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -515,7 +574,7 @@ h1 {
   font-size: 0.65rem;
 }
 
-.g-msg { text-align: center; padding: 4rem 1rem; color: var(--gray-600); }
+.g-msg { max-width: 28rem; margin: 3rem auto 0; text-align: center; padding: 2.5rem 1.5rem; border-radius: 1.5rem; background: rgba(255, 255, 255, 0.62); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--gray-600); }
 .g-msg p { margin: 0 0 1.25rem; font-size: 0.95rem; }
 .g-msg .btn-save { display: inline-block; padding: 0.7rem 1.75rem; text-decoration: none; }
 
@@ -611,3 +670,62 @@ h1 {
   color: rgba(255, 255, 255, 0.75);
   pointer-events: none;
 }
+
+@media (max-width: 630px) {
+.g-title h2, .g-title p{
+  text-align: right;
+}
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+@media (min-width: 900px) {
+  .app {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+  }
+
+  .top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 1rem;
+  }
+}
+@media (min-width: 900px) {
+  .app {
+    justify-content: center;
+  }
+
+  .hero {
+    flex: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .app {
+    justify-content: center;
+  }
+
+  .hero {
+    flex: 1;
+  }
+}
+
